@@ -1,0 +1,139 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Courier New', monospace;
+  background: linear-gradient(135deg, #0f0f0f, #1a1a2e);
+  color: #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+h1 {
+  color: #00ff88;
+  text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88;
+  margin-bottom: 30px;
+  font-size: 3rem;
+  text-align: center;
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  from { text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88; }
+  to { text-shadow: 0 0 20px #00ff88, 0 0 30px #00ff88, 0 0 40px #00ff88; }
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #00ff88;
+  text-shadow: 0 0 5px #00ff88;
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: #e0e0e0;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+input[type="number"]:focus {
+  outline: none;
+  border-color: #00ff88;
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+button#calculate-change {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(45deg, #00ff88, #0088ff);
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+button#calculate-change:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+}
+
+button#calculate-change:focus {
+  outline: none;
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+}
+
+/* Added: Box for results with neon border and glass effect */
+.results-box {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid #00ff88;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+  width: 100%;
+  max-width: 450px;
+  margin-top: 20px;
+  transition: box-shadow 0.3s ease;
+}
+
+.results-box:hover {
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+}
+
+/* Wrapper for each output row */
+.output-row {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+}
+
+/* Coin labels */
+.coin-label {
+  font-size: 1.2rem;
+  color: #e0e0e0;
+  text-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+  margin-right: 10px;
+  min-width: 80px;
+}
+
+/* Output values */
+p[id$="-output"] {
+  font-size: 1.2rem;
+  color: #00ff88;
+  text-shadow: 0 0 5px #00ff88;
+  margin: 0;
+}
+
+@media (max-width: 500px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  button#calculate-change {
+    font-size: 1rem;
+    padding: 12px;
+  }
+
+  .results-box {
+    padding: 15px;
+  }
+}
